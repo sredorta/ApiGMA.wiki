@@ -23,6 +23,9 @@ cd `C:\xampp\htdocs\ApiGMA`
 
 En suite, ouvrir le répertoire dans Visual Studio Code and faire un commit et un push
 
+Copy the kubiikslib folder into the same level as app/ (not inside). And remove any .git folders from there.
+Finally, in the git command execute `git add kubiikslib`
+
 ***
 *test
 
