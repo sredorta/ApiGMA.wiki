@@ -23,12 +23,32 @@ cd `C:\xampp\htdocs\ApiGMA`
 
 En suite, ouvrir le répertoire dans Visual Studio Code and faire un commit et un push
 
-Copier le répertoire kubiikslib au même niveau que app/ (pas a l'interieur). Effaçer le répertoire .git pouvant éxister.
+Copier le répertoire kubiikslib adans app/ 
+
+Effaçer le répertoire .git pouvant éxister.
+
 Finalement, aller au shell git et éxécuter `git add kubiikslib`
 
-Mettre a jour le fichier /config/app.php;
+Dans le shell executer: `composer install` et `composer dump-autoload`
 
+Dans le composer.json du project modifier:
+`        "classmap": [`
+            `"database/seeds",`
+            `"database/factories",`
+            **`"app/kubiikslib"`**
+        `],`
+Mettre a jour le fichier /config/app.php
 
+        `Illuminate\Validation\ValidationServiceProvider::class,`
+        `Illuminate\View\ViewServiceProvider::class,`
+        `Tymon\JWTAuth\Providers\JWTAuthServiceProvider::class,`
+
+        `'Validator' => Illuminate\Support\Facades\Validator::class,`
+        `'View' => Illuminate\Support\Facades\View::class,`
+        `'JWTAuth' => Tymon\JWTAuth\Facades\JWTAuth::class,`
+        `'JWTFactory' => Tymon\JWTAuth\Facades\JWTFactory::class,`
+
+Executer sur le command line : `php artisan jwt:generate`
 ***
 *test
 
