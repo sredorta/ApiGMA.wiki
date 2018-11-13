@@ -77,6 +77,8 @@ Changer le default User to Account:
 
 `{`
 
+## 5. Language translations
+Follow the instructions from: [caouecs package](https://github.com/caouecs/Laravel-lang)
 
 ***
 *test
