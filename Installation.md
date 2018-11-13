@@ -37,18 +37,47 @@ Dans le composer.json du project modifier:
             `"database/factories",`
             **`"app/kubiikslib"`**
         `],`
-Mettre a jour le fichier /config/app.php
 
-        `Illuminate\Validation\ValidationServiceProvider::class,`
-        `Illuminate\View\ViewServiceProvider::class,`
-        `Tymon\JWTAuth\Providers\JWTAuthServiceProvider::class,`
+## 4. JWT installation
+Rajouter sur le composer.json la dependance the tymon/jwt-auth:
 
-        `'Validator' => Illuminate\Support\Facades\Validator::class,`
-        `'View' => Illuminate\Support\Facades\View::class,`
-        `'JWTAuth' => Tymon\JWTAuth\Facades\JWTAuth::class,`
-        `'JWTFactory' => Tymon\JWTAuth\Facades\JWTFactory::class,`
+` composer.json`
+     `"require": {`
+         `"php": ">=7.0.0",`
+         `"fideloper/proxy": "~3.3",`
+         `"laravel/framework": "5.5.*",`
+         `"laravel/tinker": "~1.0",`
+         `"tymon/jwt-auth": "0.5.*"`
 
-Executer sur le command line : `php artisan jwt:generate`
+Suivre les etapes comme dans:
+[jwt installation](https://github.com/tymondesigns/jwt-auth/wiki/Installation)
+
+Executer sur le command line : `php artisan jwt:generate` et copier la clef sous .env
+
+
+### Changer default User to Account:
+
+  `config/auth.php`
+    `'providers' => [`
+        `'users' => [`
+            `'driver' => 'eloquent',`
+            `'model' => App\Account::class,`
+        `],`
+
+`   config/jwt.php`
+  `'user' => 'App\Account',`
+
+Changer le default User to Account:
+
+`Account.php`
+
+**`use Illuminate\Foundation\Auth\User as Authenticatable;`**
+
+**`class Account extends Authenticatable`**
+
+`{`
+
+
 ***
 *test
 
