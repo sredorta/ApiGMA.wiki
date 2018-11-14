@@ -80,6 +80,11 @@ Changer le default User to Account:
 ## 5. Language translations
 Follow the instructions from: [caouecs package](https://github.com/caouecs/Laravel-lang)
 
+## 6. Enable CORS
+Follow the instructions from : [cors package](https://github.com/barryvdh/laravel-cors)
+
+## 5. Image handling
+Follow the instructions from : [Image package](http://image.intervention.io/getting_started/installation)
 ***
 *test
 
